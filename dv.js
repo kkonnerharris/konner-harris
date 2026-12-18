@@ -34,6 +34,76 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   $$('[data-in]').forEach(el => io.observe(el));
 
+  // dashboard: one panel at a time. Without JS every panel shows and the nav is plain anchors.
+  const dash = $('[data-dash]');
+  if (dash) {
+    const panels = $$('[data-panel]', dash), tabs = $$('[data-tab]', dash);
+    $$('[data-n]').forEach(el => (el.textContent = $$(el.dataset.n).length || ''));
+
+    // a picker per long list: experience gets a role list, projects get chips
+    const pickers = $$('[data-pick]', dash).map(ol => {
+      const items = $$(':scope > .tl__i', ol);
+      const bar = document.createElement('div');
+      bar.className = `pick pick--${ol.dataset.pick}`;
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', ol.closest('[data-panel]').querySelector('.h').textContent.replace(/\.$/, ''));
+      const btns = items.map((li, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pick__b'; b.setAttribute('role', 'tab');
+        const who = $('.tl__who', li), n = $$('.tl__p, .pc', li).length;
+        b.innerHTML = `${$('.logo', who).outerHTML}<span class="pick__t"><b>${$('b', who).innerHTML}</b><small>${$('time', who).innerHTML}</small></span>${n ? `<em>${n}</em>` : ''}`;
+        b.addEventListener('click', () => show(i));
+        bar.append(b); return b;
+      });
+      ol.before(bar);
+      const wrap = document.createElement('div');
+      wrap.className = `pickwrap pickwrap--${ol.dataset.pick}`;
+      bar.before(wrap); wrap.append(bar, ol);
+      const show = i => {
+        items.forEach((li, j) => (li.hidden = j !== i));
+        btns.forEach((b, j) => b.setAttribute('aria-selected', j === i));
+        dispatchEvent(new Event('resize'));
+      };
+      show(0);
+      return { ol, items, show };
+    });
+
+    const open = (panel, scroll) => {
+      panels.forEach(p => (p.hidden = p !== panel));
+      tabs.forEach(t => t.classList.toggle('is-on', t.getAttribute('href') === '#' + panel.id));
+      tabs.forEach(t => t.toggleAttribute('aria-current', t.getAttribute('href') === '#' + panel.id));
+      dispatchEvent(new Event('resize')); // canvases (map, drawing pad) size themselves on show
+      if (scroll) {
+        const y = dash.getBoundingClientRect().top + scrollY - (top?.offsetHeight || 84);
+        if (scrollY > y || scroll === 'force') window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    };
+    // send any in-page link to the panel (and group) holding its target
+    const route = (id, scroll) => {
+      const el = id ? document.getElementById(id) : null;
+      const panel = el?.closest('[data-panel]');
+      if (!panel) return false;
+      open(panel, el === panel ? 'force' : false);
+      const pk = pickers.find(p => p.ol.contains(el));
+      const li = pk && el.closest('.tl__i');
+      if (li && pk.items.includes(li)) pk.show(pk.items.indexOf(li));
+      if (el !== panel && scroll) requestAnimationFrame(() => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+      return true;
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!route(id, true)) return;
+      e.preventDefault();
+      if (a.dataset.group != null) { const pk = pickers.find(p => p.ol.closest('[data-panel]').id === id); pk?.show(+a.dataset.group); }
+      history.replaceState(null, '', '#' + id);
+    });
+    dash.classList.add('is-on');
+    if (!route(location.hash.slice(1), true)) open(panels[0], false);
+    addEventListener('hashchange', () => route(location.hash.slice(1), true));
+  }
+
   // open source: public PRs to Microsoft, Google, Netflix, NVIDIA and Meta repos, straight from GitHub search.
   // PRs with their own card get a live status next to their link; the rest go in the
   // catch-all card, which stays hidden until one exists.

@@ -45,9 +45,32 @@
     </div>
   </section>
 
+  <!-- DASHBOARD: one panel at a time instead of one long scroll -->
+  <div class="dash" id="dash" data-dash>
+    <nav class="dash__nav" aria-label="Portfolio sections">
+      <p class="dash__k">Dashboard</p>
+      <a href="#fragments" data-tab><svg aria-hidden="true"><use href="#ic-layout-template"/></svg><span>Overview</span></a>
+      <a href="#experience" data-tab><svg aria-hidden="true"><use href="#ic-briefcase"/></svg><span>Experience</span><em data-n="#experience .tl__i"></em></a>
+      <a href="#more" data-tab><svg aria-hidden="true"><use href="#ic-boxes"/></svg><span>Projects &amp; research</span><em data-n="#more .tl__i:not(#projects) .tl__p"></em></a>
+      <a href="#play" data-tab><svg aria-hidden="true"><use href="#ic-gamepad-2"/></svg><span>Play</span><em data-n="#play .play-project"></em></a>
+      <a href="#education" data-tab><svg aria-hidden="true"><use href="#ic-graduation-cap"/></svg><span>Education</span><em data-n="#education li"></em></a>
+      <a href="#been" data-tab><svg aria-hidden="true"><use href="#ic-map"/></svg><span>Where I've been</span><em data-n="#been .rows li"></em></a>
+      <a href="#field" data-tab><svg aria-hidden="true"><use href="#ic-eye"/></svg><span>In the field</span><em data-n="#field .pol"></em></a>
+      <a href="#contact" class="dash__hi"><svg aria-hidden="true"><use href="#ic-message-square-text"/></svg><span>Say hi</span></a>
+    </nav>
+    <div class="dash__main">
+
   <!-- FRAGMENTS -->
-  <section id="fragments" class="sec">
+  <section id="fragments" class="sec panel" data-panel>
     <h2 class="h" data-in>Fragments of me<i>.</i></h2>
+    <div class="kpis">
+      <a class="kpi box" href="#experience"><b data-n="#experience .tl__i"></b><span>roles</span></a>
+      <a class="kpi box" href="#experience"><b data-n="#experience .tl__p--work"></b><span>things shipped at work</span></a>
+      <a class="kpi box" href="#more" data-group="1"><b data-n="#more .tl__i:nth-child(2) .tl__p"></b><span>projects</span></a>
+      <a class="kpi box" href="#more" data-group="2"><b data-n="#more .tl__i:nth-child(3) .tl__p"></b><span>research</span></a>
+      <a class="kpi box" href="#experience" data-group="0"><b data-n="#experience .oss-link"></b><span>open source PRs</span></a>
+      <a class="kpi box" href="#more" data-group="4"><b data-n="#more .tl__i:nth-child(5) .tl__p"></b><span>events</span></a>
+    </div>
     <h3 class="subh subh--first" id="services" data-in>What I can do<i>.</i></h3>
     <div class="svc">
       <article class="box" data-in><p class="mono">01 / build</p><h3>Custom software</h3><p>Purpose-built apps, websites and internal tools that make everyday work clearer.</p><p class="ex"><b>e.g.</b> TipOut cut shift-end tip math by about 90%.</p></article>
@@ -102,25 +125,11 @@
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education" class="sec">
-    <h2 class="h" data-in>Education<i>.</i></h2>
-    <ul class="rows rows--2">
-      <li data-in><div><b>M.S. Computer Science</b><span>Georgia Institute of Technology · online · incoming</span></div><time>2027</time></li>
-      <li data-in><div><b>AI Fundamentals</b><span>IBM SkillsBuild &amp; Cisco Networking Academy</span></div><time>cert</time></li>
-      <li data-in><div><b>B.A. Computer Science</b><span>Southern Illinois University Carbondale · 3.6 GPA · Dean's List</span></div><time>2026</time></li>
-      <li data-in><div><b>Cloud Computing Fundamentals</b><span>IBM SkillsBuild</span></div><time>cert</time></li>
-      <li data-in><div><b>Associate in Arts, History</b><span>John A. Logan College</span></div><time>A.A.</time></li>
-      <li data-in><div><b>Introduction to Quantum Computing</b><span>IBM SkillsBuild</span></div><time>cert</time></li>
-      <li data-in><div><b>Machine Learning &amp; Soft Computing</b><span>SIU coursework · with Applied Generative AI</span></div><time>B.A.</time></li>
-      <li data-in><div><b>CCNA · RHCSA</b><span>Working toward</span></div><time>next</time></li>
-    </ul>
-  </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" class="sec">
+  <section id="experience" class="sec panel" data-panel>
     <h2 class="h" data-in>Experience<i>.</i></h2>
-    <ol class="tl">
+    <ol class="tl" data-pick="list">
       <li class="tl__i tl__i--now" data-in>
         <div class="tl__who"><span class="logo logo--now" style="--c:#f06aa5">NOW</span><div><b>Open Source Contributor</b><time>Google · Microsoft · NVIDIA · Netflix · Oct 2026—now</time></div></div>
         <div class="tl__grid">
@@ -221,9 +230,55 @@
   </section>
 
   <!-- PROJECTS, RESEARCH, CLASSES, EVENTS -->
-  <section id="more" class="sec">
+  <section id="more" class="sec panel" data-panel>
     <h2 class="h" data-in>Projects &amp; research<i>.</i></h2>
-    <ol class="tl">
+    <ol class="tl" data-pick="chips">
+      <li class="tl__i" id="projects" data-in>
+        <div class="tl__who"><span class="logo" style="--c:#f06aa5">★</span><div><b>Featured</b><time>the ones worth a look first</time></div></div>
+        <ul class="pgrid">
+          <li class="pc" data-in><a href="#play-neuroreach">
+            <div class="pc__dev"><img src="img/h-neuroreach.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>NeuroReach</h3><p>Real EEG motor-imagery data drives a robot arm. Built at the ASU West Valley Game Jam.</p></div>
+            <svg class="pc__arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></a></li>
+          <li class="pc" data-in><div class="pc__in">
+            <div class="pc__dev"><img src="img/astrabuddy.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>ASTRABUDDY</h3><p>An AI mission companion for astronauts. My practice build for NASA Space Apps.</p></div>
+            <span class="pc__tag">prep</span></div></li>
+          <li class="pc" data-in><div class="pc__in">
+            <div class="pc__dev"><img src="img/h-brainscan.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>BrainScan</h3><p>Federated MRI tumor classification, ~97% accuracy, deployed across Google Cloud nodes.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in">
+            <div class="pc__dev"><img src="img/h-robot.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>Unitree Go2</h3><p>Talking to a robot dog: local LLMs and VLMs wired into ROS 2, LiDAR and camera.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in">
+            <div class="pc__dev"><img src="img/mars.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>Mars Pathfinder AI</h3><p>A 3D Mars expedition planner on real Jezero crater terrain, with A* routing and a rover autopilot.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in">
+            <div class="pc__dev"><img src="img/h-gerry.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>GerryCheck</h3><p>Gerrymandering analysis on Illinois voting districts with PostGIS. Senior design.</p></div></div></li>
+
+          <li class="pc" data-in><a href="https://kkonnerharris.github.io/h-and-l-holiday-lighting-editable/" target="_blank" rel="noopener">
+            <div class="pc__dev"><img src="img/hl-project.jpg" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>H&amp;L Holiday Lighting</h3><p>Client site and lead workflow for a Southern Illinois lighting business.</p></div>
+            <svg class="pc__arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></a></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#2a1830"><span>COET</span></div>
+            <div class="pc__txt"><h3>COET Systems</h3><p>Rebuilt the company site with an integrated conversational voice agent.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#13281f"><span>Tip<b>Out</b></span></div>
+            <div class="pc__txt"><h3>Hangar 9 apps</h3><p>TipOut cut tip math ~90%, plus dart scoring, Shot Roulette and a recipe book.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#14223a"><span>Recov<b>R</b></span></div>
+            <div class="pc__txt"><h3>RecovR</h3><p>Recovery tracking in React and Supabase, with SMART on FHIR integration work.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#1d1c3a"><span>Neuro<b>V</b></span></div>
+            <div class="pc__txt"><h3>NeuroVision</h3><p>Tracks neurological vision symptoms over time. Not a diagnostic device.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#2b1a3d"><span>COET<b>M</b></span></div>
+            <div class="pc__txt"><h3>COETMGuide</h3><p>AI academic advising with visual degree planning across 14+ programs.</p></div></div></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#33200f"><span>ETL<b>.</b></span></div>
+            <div class="pc__txt"><h3>Distributed data</h3><p>PySpark ETL on Dataproc and BigQuery analysis of a 500+ column dataset.</p></div></div></li>
+          <li class="pc" data-in><a href="#play-netops"><div class="pc__dev"><img src="img/netops.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>Saluki NetOps</h3><p>A 3D game of my SIU network job: tickets, VLANs, Cisco and Extreme. Play here ↑</p></div></a></li>
+          <li class="pc" data-in><div class="pc__in"><div class="pc__dev"><img src="img/h-eeg.webp" loading="lazy" alt=""></div>
+            <div class="pc__txt"><h3>EEG privacy</h3><p>Can EEG reveal intent or identity? Ongoing research, no results claimed yet.</p></div></div></li>
+        </ul>
+      </li>
       <li class="tl__i" data-in>
         <div class="tl__who"><span class="logo" style="--c:#7a4a12">PR</span><div><b>Projects</b><time>26 things I&rsquo;ve built</time></div></div>
         <div class="tl__grid">
@@ -300,9 +355,7 @@
       </li>
     </ol>
   </section>
-
-  <!-- PROJECTS -->
-  <section id="play" class="sec">
+  <section id="play" class="sec panel" data-panel>
     <h2 class="h">Play the projects<i>.</i></h2>
     <article id="play-netops" class="play-project box">
       <div class="play-project__heading"><div><h3>Saluki NetOps</h3><p>Work a shift on the SIU network. Keyboard and mouse recommended. Click inside to play; press Esc to release the mouse.</p></div><a href="https://saluki-netops-konner-harris.kharris1234555.chatgpt.site" target="_blank" rel="noopener">Open full game ↗</a></div>
@@ -310,59 +363,28 @@
     </article>
     <article id="play-neuroreach" class="play-project box">
       <div class="play-project__heading"><div><h3>Play NeuroReach</h3><p>Press Play below, finish the three-step tutorial, then click a brain-command card or use keys 1–5 to control the robot. Allow a moment for the first level to load.</p></div><a href="https://kkonnerharris.github.io/neuroreach-web/" target="_blank" rel="noopener">Play in new tab ↗</a></div>
-      <iframe src="https://kkonnerharris.github.io/neuroreach-web/" title="Play NeuroReach" loading="eager" allow="fullscreen; camera; autoplay" allowfullscreen></iframe>
+      <iframe src="https://kkonnerharris.github.io/neuroreach-web/" title="Play NeuroReach" loading="lazy" allow="fullscreen; camera; autoplay" allowfullscreen></iframe>
     </article>
   </section>
 
-  <section id="projects" class="sec">
-    <h2 class="h" data-in>Some projects<i>.</i></h2>
-    <ul class="pgrid">
-      <li class="pc" data-in><a href="#play-neuroreach">
-        <div class="pc__dev"><img src="img/h-neuroreach.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>NeuroReach</h3><p>Real EEG motor-imagery data drives a robot arm. Built at the ASU West Valley Game Jam.</p></div>
-        <svg class="pc__arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></a></li>
-      <li class="pc" data-in><div class="pc__in">
-        <div class="pc__dev"><img src="img/astrabuddy.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>ASTRABUDDY</h3><p>An AI mission companion for astronauts. My practice build for NASA Space Apps.</p></div>
-        <span class="pc__tag">prep</span></div></li>
-      <li class="pc" data-in><div class="pc__in">
-        <div class="pc__dev"><img src="img/h-brainscan.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>BrainScan</h3><p>Federated MRI tumor classification, ~97% accuracy, deployed across Google Cloud nodes.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in">
-        <div class="pc__dev"><img src="img/h-robot.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>Unitree Go2</h3><p>Talking to a robot dog: local LLMs and VLMs wired into ROS 2, LiDAR and camera.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in">
-        <div class="pc__dev"><img src="img/mars.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>Mars Pathfinder AI</h3><p>A 3D Mars expedition planner on real Jezero crater terrain, with A* routing and a rover autopilot.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in">
-        <div class="pc__dev"><img src="img/h-gerry.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>GerryCheck</h3><p>Gerrymandering analysis on Illinois voting districts with PostGIS. Senior design.</p></div></div></li>
 
-      <li class="pc" data-in><a href="https://kkonnerharris.github.io/h-and-l-holiday-lighting-editable/" target="_blank" rel="noopener">
-        <div class="pc__dev"><img src="img/hl-project.jpg" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>H&amp;L Holiday Lighting</h3><p>Client site and lead workflow for a Southern Illinois lighting business.</p></div>
-        <svg class="pc__arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></a></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#2a1830"><span>COET</span></div>
-        <div class="pc__txt"><h3>COET Systems</h3><p>Rebuilt the company site with an integrated conversational voice agent.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#13281f"><span>Tip<b>Out</b></span></div>
-        <div class="pc__txt"><h3>Hangar 9 apps</h3><p>TipOut cut tip math ~90%, plus dart scoring, Shot Roulette and a recipe book.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#14223a"><span>Recov<b>R</b></span></div>
-        <div class="pc__txt"><h3>RecovR</h3><p>Recovery tracking in React and Supabase, with SMART on FHIR integration work.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#1d1c3a"><span>Neuro<b>V</b></span></div>
-        <div class="pc__txt"><h3>NeuroVision</h3><p>Tracks neurological vision symptoms over time. Not a diagnostic device.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#2b1a3d"><span>COET<b>M</b></span></div>
-        <div class="pc__txt"><h3>COETMGuide</h3><p>AI academic advising with visual degree planning across 14+ programs.</p></div></div></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev pc__dev--type" style="--c:#33200f"><span>ETL<b>.</b></span></div>
-        <div class="pc__txt"><h3>Distributed data</h3><p>PySpark ETL on Dataproc and BigQuery analysis of a 500+ column dataset.</p></div></div></li>
-      <li class="pc" data-in><a href="#play-netops"><div class="pc__dev"><img src="img/netops.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>Saluki NetOps</h3><p>A 3D game of my SIU network job: tickets, VLANs, Cisco and Extreme. Play here ↑</p></div></a></li>
-      <li class="pc" data-in><div class="pc__in"><div class="pc__dev"><img src="img/h-eeg.webp" loading="lazy" alt=""></div>
-        <div class="pc__txt"><h3>EEG privacy</h3><p>Can EEG reveal intent or identity? Ongoing research, no results claimed yet.</p></div></div></li>
+  <!-- EDUCATION -->
+  <section id="education" class="sec panel" data-panel>
+    <h2 class="h" data-in>Education<i>.</i></h2>
+    <ul class="rows rows--2">
+      <li data-in><div><b>M.S. Computer Science</b><span>Georgia Institute of Technology · online · incoming</span></div><time>2027</time></li>
+      <li data-in><div><b>AI Fundamentals</b><span>IBM SkillsBuild &amp; Cisco Networking Academy</span></div><time>cert</time></li>
+      <li data-in><div><b>B.A. Computer Science</b><span>Southern Illinois University Carbondale · 3.6 GPA · Dean's List</span></div><time>2026</time></li>
+      <li data-in><div><b>Cloud Computing Fundamentals</b><span>IBM SkillsBuild</span></div><time>cert</time></li>
+      <li data-in><div><b>Associate in Arts, History</b><span>John A. Logan College</span></div><time>A.A.</time></li>
+      <li data-in><div><b>Introduction to Quantum Computing</b><span>IBM SkillsBuild</span></div><time>cert</time></li>
+      <li data-in><div><b>Machine Learning &amp; Soft Computing</b><span>SIU coursework · with Applied Generative AI</span></div><time>B.A.</time></li>
+      <li data-in><div><b>CCNA · RHCSA</b><span>Working toward</span></div><time>next</time></li>
     </ul>
   </section>
 
   <!-- WHERE I'VE BEEN -->
-  <section id="been" class="sec">
+  <section id="been" class="sec panel" data-panel>
     <h2 class="h" data-in>Where I've been<i>.</i></h2>
     <figure class="bmap box" data-in>
       <canvas data-map role="img" aria-label="Map of the United States marking home in Carbondale, Illinois, plus Carterville, Illinois and St. Louis; event locations in person: Chicago, Phoenix and Kansas City; virtual or online: Chapel Hill, Atlanta (Georgia Tech) and Broward County, Florida; planned: Seattle, Washington (Seattle VR Hackathon, January 2027), Stanford, California (TreeHacks, February 2027), Denver, Colorado and Annapolis, Maryland (Small Business AI Clinic, GDG Annapolis)"></canvas>
@@ -385,7 +407,7 @@
   </section>
 
   <!-- IN THE FIELD -->
-  <section id="field" class="sec">
+  <section id="field" class="sec panel" data-panel>
     <h2 class="h" data-in>In the field<i>.</i></h2>
     <ul class="pols">
       <li data-in><button class="pol" data-full="img/g-switch-closet.webp" style="--r:-3deg" aria-label="Open photo: Campus switch closet, console session open"><img src="img/g-switch-closet.webp" loading="lazy" alt="Campus switch closet, console session open"><span>Campus switch closet, console session open</span></button></li>
@@ -401,6 +423,9 @@
     </ul>
     <dialog class="lightbox" data-lightbox><img alt=""><p></p><button class="lightbox__x" aria-label="Close">×</button></dialog>
   </section>
+
+    </div>
+  </div>
 
   <!-- CONTACT -->
   <section id="contact" class="sec contact">
