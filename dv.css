@@ -529,3 +529,8 @@ body{letter-spacing:-.011em}
   .dash__nav a.is-on{border:0;background:#ffffff17}
   .pick--chips{width:auto}
 }
+/* hero: keep the greeting off the face on wide screens */
+@media (min-width:1001px){
+  .hero__copy{transform:translateX(-14vw)}
+  .hero__photo{transform:translate(-36%,-40px)}
+}
